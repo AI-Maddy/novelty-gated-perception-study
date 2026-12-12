@@ -11,7 +11,9 @@ idle power and wake-up latency).
 The pass/fail criteria were written down before any result existed:
 [`PREREGISTRATION_P1.md`](PREREGISTRATION_P1.md) (gating, tests T1-T5) and
 [`PREREGISTRATION_P2.md`](PREREGISTRATION_P2.md) (agreement-gated camera-LiDAR fusion, tests F1-F4).
-Failed tests are reported as failed.
+Failed tests are reported as failed. Analyses added after the pre-registration (Reducto-style filter,
+person-triggered and risk-tiered gates, post-hoc tuning, edge skipping, oracle bound, Kalman reuse) are
+exploratory and are kept in separate scripts and result files.
 
 ## Contents
 
@@ -30,6 +32,8 @@ Failed tests are reported as failed.
 | `run_risk_gate.py` | Risk-tiered multi-gate (exploratory): edge-density lane check, small model, escalation by object class, lane corridor and ego speed; all-object and in-lane (`--lane-metric`) scoring. |
 | `run_tuned_gate.py` | Post-hoc search over 403 gate configurations; tuned on one half of the sequences, reported on the other (both directions) and in-sample. |
 | `run_edge_skip.py` | Edge-only gate: skip an empty-looking-lane frame and the next one; threshold sweep with fixed models and the tuned rule set. |
+| `run_oracle.py` | Ground-truth oracle bound for per-frame gating on the ladder. |
+| `run_kalman_reuse.py` | Skip schedules with Kalman-tracker reuse, plain reuse and the two-frame shift. |
 | `lidar_support.py`, `run_p2.py` | Camera-LiDAR agreement features and fusion tests F1-F4. |
 | `colab/gpu_profile.ipynb`, `colab/gpu_profile.py` | One-click Colab T4 run: GPU latency (FP32/FP16), NVML energy per inference, idle power, wake-up latency, FP32 detections. |
 | `colab/gpu_to_cache.py` | Turns the Colab output into a detection cache and a latency file, so `run_p1.py` can be rerun with GPU costs. |
@@ -64,6 +68,8 @@ python run_person_gate.py data/kitti cache results/cpu_latency.json results/p1_f
 python run_risk_gate.py data/kitti cache cache/signals.npz cache/reducto_frames.npz results/cpu_latency.json results/p1_foldA.json results --fold A [--lane-metric]   # and B
 python run_tuned_gate.py data/kitti cache cache/signals.npz cache/reducto_frames.npz results/cpu_latency.json results --n 400
 python run_edge_skip.py data/kitti cache cache/signals.npz cache/reducto_frames.npz results/cpu_latency.json results
+python run_oracle.py data/kitti cache results/cpu_latency.json x x results/oracle.json
+python run_kalman_reuse.py data/kitti cache results/kalman_reuse.json
 python lidar_support.py data/kitti cache s
 python run_p2.py data/kitti cache results --model s --fold A                                    # and --fold B
 ```

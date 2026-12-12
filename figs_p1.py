@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 
 COL = {'blind': '#4c78a8', 'cascade': '#f58518', 'nahi-learned': '#54a24b', 'nahi-concept': '#b279a2'}
 LAB = {'blind': 'content-blind (fixed / skip / interleave)', 'cascade': 'confidence cascade',
-       'nahi-learned': 'NAHI gate (learned score)', 'nahi-concept': 'NAHI gate (proposal weights)'}
+       'nahi-learned': 'NAHI gate (learned score)', 'nahi-concept': 'NAHI gate (design weights)'}
 
 
 def frontier(pts):
