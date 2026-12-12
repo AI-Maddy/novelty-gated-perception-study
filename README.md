@@ -29,6 +29,7 @@ Failed tests are reported as failed.
 | `run_person_gate.py` | Person-triggered escalation gate (exploratory): small model on every frame, large model only when the small one sees a pedestrian; budget comparison, equal-cost frontier and random-escalation control. |
 | `run_risk_gate.py` | Risk-tiered multi-gate (exploratory): edge-density lane check, small model, escalation by object class, lane corridor and ego speed; all-object and in-lane (`--lane-metric`) scoring. |
 | `run_tuned_gate.py` | Post-hoc search over 403 gate configurations; tuned on one half of the sequences, reported on the other (both directions) and in-sample. |
+| `run_edge_skip.py` | Edge-only gate: skip an empty-looking-lane frame and the next one; threshold sweep with fixed models and the tuned rule set. |
 | `lidar_support.py`, `run_p2.py` | Camera-LiDAR agreement features and fusion tests F1-F4. |
 | `colab/gpu_profile.ipynb`, `colab/gpu_profile.py` | One-click Colab T4 run: GPU latency (FP32/FP16), NVML energy per inference, idle power, wake-up latency, FP32 detections. |
 | `colab/gpu_to_cache.py` | Turns the Colab output into a detection cache and a latency file, so `run_p1.py` can be rerun with GPU costs. |
@@ -62,6 +63,7 @@ python run_reducto.py data/kitti cache cache/reducto_frames.npz results/cpu_late
 python run_person_gate.py data/kitti cache results/cpu_latency.json results/p1_foldA.json results --fold A   # and B
 python run_risk_gate.py data/kitti cache cache/signals.npz cache/reducto_frames.npz results/cpu_latency.json results/p1_foldA.json results --fold A [--lane-metric]   # and B
 python run_tuned_gate.py data/kitti cache cache/signals.npz cache/reducto_frames.npz results/cpu_latency.json results --n 400
+python run_edge_skip.py data/kitti cache cache/signals.npz cache/reducto_frames.npz results/cpu_latency.json results
 python lidar_support.py data/kitti cache s
 python run_p2.py data/kitti cache results --model s --fold A                                    # and --fold B
 ```
