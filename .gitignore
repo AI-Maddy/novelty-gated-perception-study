@@ -1,0 +1,7 @@
+# KITTI raw data, detection caches and model weights are never committed
+data/
+cache/
+cache_gpu/
+weights/
+*.pt
+__pycache__/

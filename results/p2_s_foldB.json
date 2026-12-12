@@ -1,0 +1,259 @@
+{
+ "model": "s",
+ "fold": "B",
+ "camera_raw_map": 0.6565534889998357,
+ "camera_map": 0.6565534889998357,
+ "camera_aps": [
+  0.8971848416279523,
+  0.4159221363717191
+ ],
+ "fusion_map": 0.6511453804299062,
+ "fusion_aps": [
+  0.9098028019275576,
+  0.3924879589322549
+ ],
+ "coef": [
+  1.592,
+  1.698,
+  -0.279,
+  1.422,
+  -0.069,
+  5.438,
+  0.086,
+  1.22
+ ],
+ "F1": {
+  "gain": -0.0054081085699294595,
+  "ci95": [
+   -0.08050748027712713,
+   0.03272710453930955
+  ],
+  "pass": false
+ },
+ "gated": [
+  {
+   "cue": "camera_ambiguity",
+   "target_rate": 0.1,
+   "rate": 0.1473709599614086,
+   "map": 0.6381960377396305,
+   "gain_kept": null,
+   "random_map": 0.6555910173456715,
+   "vs_random_ci95": [
+    -0.031332449495925986,
+    -0.0010706321353363157
+   ],
+   "cost_ms": 1.0848238468170166,
+   "cost_frac_of_always": 0.20902045479101267
+  },
+  {
+   "cue": "camera_ambiguity",
+   "target_rate": 0.2,
+   "rate": 0.226242161119151,
+   "map": 0.631446600389415,
+   "gain_kept": null,
+   "random_map": 0.6543908074331621,
+   "vs_random_ci95": [
+    -0.04806615000381804,
+    -0.0010184017230870112
+   ],
+   "cost_ms": 1.512792706489563,
+   "cost_frac_of_always": 0.29148015177095515
+  },
+  {
+   "cue": "camera_ambiguity",
+   "target_rate": 0.3,
+   "rate": 0.2959479015918958,
+   "map": 0.6282799650318405,
+   "gain_kept": null,
+   "random_map": 0.6536702079084584,
+   "vs_random_ci95": [
+    -0.051700969765646525,
+    -0.0016207580679862697
+   ],
+   "cost_ms": 1.921724557876587,
+   "cost_frac_of_always": 0.3702718577297053
+  },
+  {
+   "cue": "camera_ambiguity",
+   "target_rate": 0.5,
+   "rate": 0.474433188615533,
+   "map": 0.6327291721072709,
+   "gain_kept": null,
+   "random_map": 0.6537976644541545,
+   "vs_random_ci95": [
+    -0.03717986038253644,
+    0.0009247617891676896
+   ],
+   "cost_ms": 2.873835325241089,
+   "cost_frac_of_always": 0.5537215728054438
+  },
+  {
+   "cue": "lidar_camera_disagreement",
+   "target_rate": 0.1,
+   "rate": 0.33453931500241196,
+   "map": 0.6319807131571031,
+   "gain_kept": null,
+   "random_map": 0.6539641184530949,
+   "vs_random_ci95": [
+    -0.050323672183048916,
+    0.0008832249204132317
+   ],
+   "cost_ms": 2.0001399517059326,
+   "cost_frac_of_always": 0.38538068975705914
+  },
+  {
+   "cue": "lidar_camera_disagreement",
+   "target_rate": 0.2,
+   "rate": 0.409310178485287,
+   "map": 0.6346383925313359,
+   "gain_kept": null,
+   "random_map": 0.653735349399126,
+   "vs_random_ci95": [
+    -0.04174120956318976,
+    -0.000151884286057846
+   ],
+   "cost_ms": 2.3908803462982178,
+   "cost_frac_of_always": 0.460667322902648
+  },
+  {
+   "cue": "lidar_camera_disagreement",
+   "target_rate": 0.3,
+   "rate": 0.4655089242643512,
+   "map": 0.6368537232123255,
+   "gain_kept": null,
+   "random_map": 0.6539920091988954,
+   "vs_random_ci95": [
+    -0.032882683786269656,
+    0.004070298419864402
+   ],
+   "cost_ms": 2.6877357959747314,
+   "cost_frac_of_always": 0.5178644994586696
+  },
+  {
+   "cue": "lidar_camera_disagreement",
+   "target_rate": 0.5,
+   "rate": 0.5844187168355041,
+   "map": 0.6393140381412264,
+   "gain_kept": null,
+   "random_map": 0.653143798929161,
+   "vs_random_ci95": [
+    -0.02638402661462062,
+    0.003575692365855333
+   ],
+   "cost_ms": 3.322554349899292,
+   "cost_frac_of_always": 0.640179346463933
+  },
+  {
+   "cue": "combined",
+   "target_rate": 0.1,
+   "rate": 0.24819102749638206,
+   "map": 0.6241571334917645,
+   "gain_kept": null,
+   "random_map": 0.6544180079116559,
+   "vs_random_ci95": [
+    -0.06124151940924361,
+    -0.0009680309971009177
+   ],
+   "cost_ms": 1.5931698083877563,
+   "cost_frac_of_always": 0.3069669595534704
+  },
+  {
+   "cue": "combined",
+   "target_rate": 0.2,
+   "rate": 0.32706222865412443,
+   "map": 0.6241970911752859,
+   "gain_kept": null,
+   "random_map": 0.6538009959454192,
+   "vs_random_ci95": [
+    -0.051971239085280195,
+    -0.0035378442887822694
+   ],
+   "cost_ms": 2.008436918258667,
+   "cost_frac_of_always": 0.38697932323780976
+  },
+  {
+   "cue": "combined",
+   "target_rate": 0.3,
+   "rate": 0.4081041968162084,
+   "map": 0.6270636529974932,
+   "gain_kept": null,
+   "random_map": 0.6536792912611791,
+   "vs_random_ci95": [
+    -0.045383649392665655,
+    -0.0021756832337667485
+   ],
+   "cost_ms": 2.4468209743499756,
+   "cost_frac_of_always": 0.47144578758240313
+  },
+  {
+   "cue": "combined",
+   "target_rate": 0.5,
+   "rate": 0.548480463096961,
+   "map": 0.6303913613838027,
+   "gain_kept": null,
+   "random_map": 0.6529889078287473,
+   "vs_random_ci95": [
+    -0.03445689626942103,
+    -0.004653144349028121
+   ],
+   "cost_ms": 3.220374345779419,
+   "cost_frac_of_always": 0.6204916238955648
+  }
+ ],
+ "fusion_ms_always": 5.190036773681641,
+ "F2": {
+  "camera_ambiguity": {
+   "rate": 0.2959479015918958,
+   "gain_kept": null,
+   "pass": false
+  },
+  "lidar_camera_disagreement": {
+   "rate": 0.4655089242643512,
+   "gain_kept": null,
+   "pass": false
+  },
+  "combined": {
+   "rate": 0.4081041968162084,
+   "gain_kept": null,
+   "pass": false
+  }
+ },
+ "F3": {
+  "camera_ambiguity": {
+   "ci95": [
+    -0.051700969765646525,
+    -0.0016207580679862697
+   ],
+   "pass": false
+  },
+  "lidar_camera_disagreement": {
+   "ci95": [
+    -0.032882683786269656,
+    0.004070298419864402
+   ],
+   "pass": false
+  },
+  "combined": {
+   "ci95": [
+    -0.045383649392665655,
+    -0.0021756832337667485
+   ],
+   "pass": false
+  }
+ },
+ "F4": {
+  "camera_ambiguity": {
+   "cost_frac": 0.3702718577297053,
+   "pass": true
+  },
+  "lidar_camera_disagreement": {
+   "cost_frac": 0.5178644994586696,
+   "pass": false
+  },
+  "combined": {
+   "cost_frac": 0.47144578758240313,
+   "pass": false
+  }
+ },
+ "note": "F2 requires a positive always-fusion gain (code fixed after the fold B run; same rule applied here)"
+}
