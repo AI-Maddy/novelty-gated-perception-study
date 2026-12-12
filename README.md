@@ -26,6 +26,7 @@ Failed tests are reported as failed.
 | `diagnostics_p1.py` | Ladder accuracy on all sequences and reuse-miss rates by reuse age and ego speed (descriptive, not pre-registered). |
 | `figs_p1.py` | Cost-accuracy (Pareto) figures. |
 | `reducto_frames.py`, `run_reducto.py` | Reducto-style on-camera frame filter as an external baseline (exploratory, added after the pre-registered tests): pixel, area and edge differences with per-segment (kNN) or static thresholds, on both folds. |
+| `run_person_gate.py` | Person-triggered escalation gate (exploratory): small model on every frame, large model only when the small one sees a pedestrian; budget comparison, equal-cost frontier and random-escalation control. |
 | `lidar_support.py`, `run_p2.py` | Camera-LiDAR agreement features and fusion tests F1-F4. |
 | `colab/gpu_profile.ipynb`, `colab/gpu_profile.py` | One-click Colab T4 run: GPU latency (FP32/FP16), NVML energy per inference, idle power, wake-up latency, FP32 detections. |
 | `colab/gpu_to_cache.py` | Turns the Colab output into a detection cache and a latency file, so `run_p1.py` can be rerun with GPU costs. |
@@ -56,6 +57,7 @@ python diagnostics_p1.py data/kitti cache cache/signals.npz results/cpu_latency.
 python figs_p1.py results figs
 python reducto_frames.py data/kitti cache/reducto_frames.npz
 python run_reducto.py data/kitti cache cache/reducto_frames.npz results/cpu_latency.json results/p1_foldA.json results --fold A   # and B
+python run_person_gate.py data/kitti cache results/cpu_latency.json results/p1_foldA.json results --fold A   # and B
 python lidar_support.py data/kitti cache s
 python run_p2.py data/kitti cache results --model s --fold A                                    # and --fold B
 ```
